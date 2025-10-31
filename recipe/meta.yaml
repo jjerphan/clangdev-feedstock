@@ -1,7 +1,7 @@
 {% set version = "19.1.7" %}
 {% set major_version = version.split(".")[0] %}
 {% set tail_version = version.split(".")[-1] %}
-{% set build_number = 5 %}
+{% set build_number = 0 %}
 
 # always includes minor as of v18, see https://github.com/llvm/llvm-project/issues/76273
 {% set maj_min = major_version ~ "." ~ version.split(".")[1] %}
@@ -22,8 +22,13 @@ package:
   version: {{ version }}
 
 source:
-  - url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
+  - {% if variant == "swift" %}
+    url: https://github.com/swiftlang/llvm-project/archive/refs/tags/swift-6.1.1-RELEASE.tar.gz
+    sha256: 949b0095aa50ffe924ac12c879bdafac6fac02be54935dce8e8a392101fa126f
+    {% else %}
+    url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
     sha256: 59abea1c22e64933fad4de1671a61cdb934098793c7a31b333ff58dc41bff36c
+    {% endif %}
     patches:
       - patches/0001-Find-conda-gcc-installation.patch
       - patches/0002-Fix-sysroot-detection-for-linux.patch
@@ -70,6 +75,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       ignore_run_exports_from:
         # the build fails if it doesn't find the following, but it's not used
@@ -143,6 +149,7 @@ outputs:
       skip: true  # [win]
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:
         - {{ pin_subpackage("libclang-cpp" ~ maj_min, max_pin="x.x") }}   # [unix]
@@ -189,6 +196,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:   # [unix]
         - {{ pin_subpackage("libclang-cpp" ~ maj_min, max_pin="x.x") }}   # [unix]
@@ -237,6 +245,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:
         # note that the name (e.g. libclang13) does not necessarily
@@ -302,6 +311,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       run_exports:
         # note that the name (e.g. libclang13) does not necessarily
@@ -353,6 +363,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       ignore_run_exports_from:
         # the build fails if it doesn't find the following, but it's not used
@@ -412,6 +423,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       ignore_run_exports_from:
         # the build fails if it doesn't find the following, but it's not used
@@ -448,6 +460,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       ignore_run_exports_from:
         # the build fails if it doesn't find the following, but it's not used
@@ -496,6 +509,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       # for windows, use the clang-format package.
       skip: true  # [win]
@@ -545,6 +559,7 @@ outputs:
     build:
       track_features:
         - root         # [variant and variant.startswith("root_")]
+        - swift        # [variant and variant.startswith("swift")]
       string: {{ variant }}_h{{ PKG_HASH }}_{{ build_number }}
       ignore_run_exports_from:
         # the build fails if it doesn't find the following, but it's not used

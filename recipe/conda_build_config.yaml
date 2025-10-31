@@ -12,3 +12,4 @@ libclang_soversion:
 # keep for use with root when it catches up
 variant:
   - default
+  - swift
